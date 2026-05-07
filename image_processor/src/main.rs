@@ -10,15 +10,19 @@ use image_processor::process_image_file;
 #[command(about = "Обработка PNG через динамически загружаемые плагины (FFI).")]
 struct Args {
     /// Путь к исходному PNG.
+    #[arg(long, short = 'i', value_name = "PATH")]
     input: PathBuf,
     /// Путь для сохранения результата (PNG).
+    #[arg(long, short = 'o', value_name = "PATH")]
     output: PathBuf,
     /// Имя плагина без расширения (как в имени .so / .dylib / .dll).
+    #[arg(long, short = 'p', value_name = "NAME")]
     plugin: String,
-    /// Файл с текстовыми параметрами для плагина.
+    /// Файл с параметрами плагина (например JSON).
+    #[arg(long, short = 'f', value_name = "PATH")]
     params: PathBuf,
     /// Каталог с собранными плагинами.
-    #[arg(long = "plugin-path", default_value = "target/debug")]
+    #[arg(long = "plugin-path", value_name = "DIR", default_value = "target/debug")]
     plugin_path: PathBuf,
 }
 
